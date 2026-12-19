@@ -1,5 +1,7 @@
 # ☁ CloudOps Manager
 
+🌐 **Français** | [English](README.en.md)
+
 Mini-console cloud (Mini Projet CIM 2026-2027) : gestion des projets, équipes, environnements, serveurs et applications, avec un monitoring CPU/RAM simulé, des alertes sur seuils et un dashboard.
 
 | Couche | Technologie |
@@ -18,7 +20,8 @@ Mini-console cloud (Mini Projet CIM 2026-2027) : gestion des projets, équipes, 
 cloudops-manager/
 ├── docker-compose.yml        # db + backend + frontend
 ├── .env.example              # variables d'environnement (copier en .env)
-├── README.md
+├── README.md                 # documentation (FR)
+├── README.en.md              # documentation (EN)
 │
 ├── backend/                  # API NestJS (port 3001, préfixe /api)
 │   ├── Dockerfile
@@ -197,7 +200,7 @@ Toutes les routes sont préfixées par `/api` et demandent un header `Authorizat
 | **Projets** | CRUD projets | ✅ | `projects/`, pages `/projects` et `/projects/[id]` |
 | | Équipes | ✅ | `teams/`, page `/teams` (membres = relation many-to-many) |
 | | Affectations | ✅ | équipe affectée à un projet, utilisateurs affectés à une équipe, serveurs affectés à un projet |
-| | Environnements | ✅ | `Environment` (dev / staging / prod) géré sur la page détail du projet |
+| | Environnements | ✅ | `Environment` (`dev` / `staging` / `prod`) : ajout, modification et suppression sur `/projects/[id]` |
 | | Filtres | ✅ | recherche par nom, par équipe, par type d'environnement |
 | **Serveurs** | CRUD VPS/VM | ✅ | `servers/`, page `/servers` (créer, modifier, supprimer) |
 | | Fournisseur, région, CPU, RAM, stockage, IP, statut | ✅ | tous les champs de l'entité `Server` |
@@ -207,17 +210,17 @@ Toutes les routes sont préfixées par `/api` et demandent un header `Authorizat
 | | Disponibilité | ✅ | `isUp` + % de disponibilité affiché |
 | | Graphiques | ✅ | courbe CPU/RAM (Recharts) sur `/servers/[id]` |
 | | Mise à jour périodique | ✅ | génération toutes les 10 s, rafraîchissement du graphique toutes les 5 s |
-| **Applications** | Applications associées aux serveurs | ✅ | relation `Server` 1-* `Application`, page `/applications` |
+| **Applications** | Applications associées aux serveurs | ✅ | relation `Server` 1-* `Application`, page `/applications` (environnements filtrés par projet du serveur) |
 | | Version, environnement, statut | ✅ | + filtres par serveur, statut, environnement |
-| **Alertes** | Seuils configurables | ✅ | `AlertRule` (CPU ou RAM, seuil, gravité) sur la page monitoring du serveur |
+| **Alertes** | Seuils configurables | ✅ | `AlertRule` (CPU ou RAM, seuil, gravité) : ajout, modification et suppression sur `/servers/[id]` |
 | | Création d'alertes | ✅ | automatique quand une mesure dépasse un seuil (`checkMetric`) |
 | | Gravité | ✅ | LOW / MEDIUM / HIGH / CRITICAL |
-| | Historique des incidents | ✅ | page `/alerts` avec filtres statut / gravité |
+| | Historique des incidents | ✅ | page `/alerts` avec filtres serveur / statut / gravité |
 | | Acquitter / résoudre | ✅ | `ACTIVE` → `ACKNOWLEDGED` → `RESOLVED` (+ date de résolution) |
 | **Dashboard** | Vue globale | ✅ | page d'accueil `/` |
 | | Compteurs | ✅ | projets, serveurs, serveurs actifs, applications, alertes actives |
 | | Indicateurs | ✅ | dernière mesure CPU/RAM par serveur, dernières alertes |
-| | Graphiques | ✅ | barres CPU/RAM, camemberts serveurs par statut et alertes par gravité |
+| | Graphiques | ✅ | barres CPU/RAM + deux camemberts séparés (serveurs par statut et alertes ouvertes par gravité) |
 | | Filtres | ✅ | filtres par projet, statut et fournisseur |
 | **Déploiement** | Dockerfiles | ✅ | `backend/Dockerfile`, `frontend/Dockerfile` (multi-stage) |
 | | Compose | ✅ | `docker-compose.yml` (db, backend, frontend) |
@@ -260,7 +263,7 @@ Toutes les routes sont préfixées par `/api` et demandent un header `Authorizat
 | Lien GitHub | ⬜ à faire : pousser ce dossier sur votre dépôt |
 | Application déployée ou démontrable sur VM | ⬜ à faire : suivre la section 3 sur votre VM |
 | Fichiers Docker | ✅ |
-| README d'installation | ✅ ce fichier |
+| README d'installation | ✅ `README.md` (FR) et `README.en.md` (EN) |
 
 ---
 
