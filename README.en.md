@@ -100,7 +100,9 @@ git clone <github-url> cloudops-manager && cd cloudops-manager
 
 # 3. Configure and start
 cp .env.example .env
-nano .env                       # change JWT_SECRET, ADMIN_PASSWORD, DB_PASSWORD
+openssl rand -hex 32            # generate a random key for JWT_SECRET
+# (or with Node.js: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")
+nano .env                       # paste JWT_SECRET and update ADMIN_PASSWORD, DB_PASSWORD
 docker compose up -d --build
 
 # 4. Open port 3000 in the VM / cloud firewall
