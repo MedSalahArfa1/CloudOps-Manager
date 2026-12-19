@@ -1,0 +1,51 @@
+# CloudOps Manager : PostgreSQL + API NestJS + Front Next.js
+# Lancement : docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-cloudops}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cloudops}
+      POSTGRES_DB: ${DB_NAME:-cloudops}
+    volumes:
+      - db_data:/var/lib/postgresql/data # base persistante
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cloudops}"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      PORT: 3001
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-cloudops}
+      DB_PASSWORD: ${DB_PASSWORD:-cloudops}
+      DB_NAME: ${DB_NAME:-cloudops}
+      JWT_SECRET: ${JWT_SECRET:-change-me}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@cloudops.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      METRICS_INTERVAL_MS: ${METRICS_INTERVAL_MS:-10000}
+      SEED_DEMO: ${SEED_DEMO:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3001:3001"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:3001 # nom du service backend sur le réseau Docker
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  db_data:
